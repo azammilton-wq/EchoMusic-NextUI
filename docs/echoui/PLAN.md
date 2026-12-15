@@ -1,6 +1,6 @@
 # EchoUI theme SDK: design and phased plan
 
-Status: draft for discussion. Nothing here is built yet.
+Status: Phase 0 in progress. Nothing is built yet.
 
 ## Goal
 
@@ -96,7 +96,7 @@ Themes are copied into app-private storage on import, so the original file can b
 
 ### Recovery path
 
-Themes can restyle every screen, including settings. The theme manager itself stays reachable whatever a theme does: a fixed entry point (long press on the app's settings icon in the launcher, plus a notification action) always opens the built-in theme manager. Without this, a broken or hostile theme could trap a user.
+Themes can restyle every screen, including settings. The theme manager itself stays reachable whatever a theme does: a launcher shortcut (long press the app icon) always opens the built-in theme manager, and the first launch after applying a theme shows a "Revert to built-in UI" notification. Without this, a broken or hostile theme could trap a user.
 
 ### Large files
 
@@ -205,8 +205,8 @@ Result: a comfortable workflow for writing themes by hand.
 
 Result: a stable SDK, documented for people and AI agents, submitted upstream.
 
-## Open questions
+## Resolved questions
 
-1. The recovery entry point above is my proposal. Does a launcher shortcut plus a notification action work for you, or do you want a different escape hatch?
-2. Should themes be able to read listening data (top artists, history) through bindings, for things like a custom stats widget on home? It's useful, but it means a theme with remote assets could leak it through image URLs.
-3. Upstream may not want the full refactor in one go. If they only accept part of it, do you want to keep the rest in your fork?
+1. Recovery path: a launcher shortcut (long press the app icon) always opens the built-in theme manager. During the first launch after a theme is applied, a notification also offers "Revert to built-in UI".
+2. Listening data: themes get history, play counts and stats only by declaring the `listening-data` capability, and a theme that declares it can't load remote assets. The validator enforces this, so the data never leaves the phone. See `SCHEMA-v1.md`.
+3. Upstream: we send the work upstream in reviewable pieces. Anything upstream doesn't accept stays in this fork.
