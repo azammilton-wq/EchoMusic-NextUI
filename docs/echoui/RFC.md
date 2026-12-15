@@ -6,7 +6,15 @@ I'd like to add a theme format to EchoMusic called EchoUI. A theme is a single `
 
 Themes are data only. They can't run code, so a theme from a stranger can't touch accounts, files or the network beyond what the app allows.
 
-The full plan is in `docs/echoui/PLAN.md` and the draft file format is in `docs/echoui/SCHEMA-v1.md` on my fork. I'm opening this issue before writing much code because the later phases touch most screens, and I'd rather agree on the approach first.
+I've already mapped the current code on my fork, under `docs/echoui/`:
+
+- `PLAN.md`: the full plan
+- `SCHEMA-v1.md`: the draft file format for the manifest and design tokens
+- `SLOTS.md`: every screen split into named regions, with file and line references
+- `ACTIONS.md`: around 100 user actions with stable IDs and safety tiers
+- `BINDINGS.md`: the app state themes can read
+
+ I'm opening this issue before writing much code because the later phases touch most screens, and I'd rather agree on the approach first.
 
 ## Why
 
@@ -43,6 +51,15 @@ The work is split so each step is useful and reviewable on its own:
 New modules: `echoui-schema` (pure Kotlin, shared by the app and the CLI), `echoui-engine` (Android), `echoui-dsl` and `echoui-cli`. It uses kotlinx.serialization, which the app already depends on. Both FOSS and GMS flavors get it.
 
 Performance: layouts are parsed once at startup, not per frame. I'll add a macrobenchmark comparing startup and scroll jank against the built-in UI, and we can agree on a budget before anything leaves the feature flag.
+
+## Bugs found along the way
+
+The audit turned up a few existing issues I can send as separate small PRs, whatever you decide about EchoUI:
+
+- `MainActivity.kt:880-881`: the Search and Library launcher shortcuts look swapped.
+- `MainActivity.kt:2316` navigates to `recognition?autoStart=true`, but the nav graph only declares `recognition`.
+- `HomeSection.Shortcuts` is never added to the home sections, so speed dial never shows.
+- A handful of composables have no callers (`ExploreScreen`, `BigSeekBar`, `VolumeSlider`, `LyricsLineV2` and others).
 
 ## Questions for maintainers
 

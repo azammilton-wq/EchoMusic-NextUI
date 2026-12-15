@@ -142,6 +142,8 @@ Each phase ends with something that works on a real device.
 
 ### Phase 0: groundwork
 
+Progress: the slot map, action list, bindings list and schema draft are done (`SLOTS.md`, `ACTIONS.md`, `BINDINGS.md`, `SCHEMA-v1.md`). The RFC is drafted in `RFC.md` and ready to post.
+
 - Open an RFC issue upstream at EchoMusicApp with this plan, before writing much code. The refactor touches most screens, so maintainers need to agree early.
 - Inventory every screen and composable that becomes a slot, and every user action that goes into the action registry.
 - Draft `schemaVersion` 1 for the manifest and tokens.
