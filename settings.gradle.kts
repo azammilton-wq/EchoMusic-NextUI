@@ -39,7 +39,9 @@ include(
     ":metadata",
     ":dsp-core",
     ":audio-dsp",
-    ":domain"
+    ":domain",
+    ":echoui-schema",
+    ":echoui-cli",
 )
 
 

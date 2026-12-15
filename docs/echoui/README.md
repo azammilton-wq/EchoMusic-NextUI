@@ -10,3 +10,4 @@ EchoUI is a planned theme format that lets users restyle and rearrange the whole
 | [SLOTS.md](SLOTS.md) | Every screen region a theme can change |
 | [ACTIONS.md](ACTIONS.md) | Actions themes can bind to buttons and gestures |
 | [BINDINGS.md](BINDINGS.md) | App state themes can read |
+| [CLI.md](CLI.md) | The `echoui` command-line tool: init, validate, pack, unpack |

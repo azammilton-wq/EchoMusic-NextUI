@@ -1,0 +1,70 @@
+{
+  "font": {
+    "display": { "system": "outfit" },
+    "body": { "system": "google-sans" },
+    "mono": { "system": "monospace" }
+  },
+  "type": {
+    "displayLarge": { "font": "display", "size": 56, "weight": 800, "lineHeight": 60, "letterSpacing": -1 },
+    "headlineMedium": { "font": "display", "size": 28, "weight": 700, "lineHeight": 34 },
+    "titleLarge": { "font": "display", "size": 22, "weight": 700 },
+    "bodyLarge": { "font": "body", "size": 16, "lineHeight": 24 },
+    "bodyMedium": { "font": "body", "size": 14, "lineHeight": 20 },
+    "labelLarge": { "font": "display", "size": 14, "weight": 600, "letterSpacing": 1, "transform": "uppercase" },
+    "echo.playerTitle": { "font": "display", "size": 30, "weight": 800, "lineHeight": 34, "letterSpacing": 1.5, "transform": "uppercase" },
+    "echo.playerArtist": { "font": "body", "size": 16, "weight": 500, "letterSpacing": 0.5 },
+    "echo.lyricActive": { "font": "display", "size": 30, "weight": 800, "lineHeight": 38 },
+    "echo.timer": { "font": "mono", "size": 12, "letterSpacing": 1 }
+  },
+  "shape": {
+    "extraSmall": { "corner": 8, "style": "squircle" },
+    "small": { "corner": 12, "style": "squircle" },
+    "medium": { "corner": 20, "style": "squircle" },
+    "large": { "corner": 28, "style": "squircle" },
+    "extraLarge": { "corner": 36, "style": "squircle" },
+    "echo.artwork": { "corner": 40, "style": "squircle" },
+    "echo.miniPlayer": { "corner": 24, "style": "squircle" },
+    "echo.navBar": { "corner": 32, "style": "squircle" }
+  },
+  "space": { "xs": 4, "sm": 8, "md": 16, "lg": 24, "xl": 40, "screenPadding": "{space.lg}" },
+  "size": { "miniPlayerHeight": 68, "navBarHeight": 76, "artworkMax": 380, "iconButton": 52 },
+  "border": {
+    "card": { "width": 1, "color": "alpha({color.primary}, 0.45)" },
+    "artwork": { "width": 2, "color": "{color.echo.glow}" }
+  },
+  "elevation": { "card": 0, "sheet": 0, "miniPlayer": 0 },
+  "motion": {
+    "duration": { "fast": 120, "medium": 260, "slow": 420 },
+    "easing": {
+      "standard": "cubic-bezier(0.2, 0, 0, 1)",
+      "snappy": { "spring": { "damping": 0.75, "stiffness": 700 } },
+      "bouncy": { "spring": { "damping": 0.55, "stiffness": 380 } }
+    },
+    "transition": {
+      "screenEnter": { "type": "slide+fade", "from": "end", "duration": "{motion.duration.medium}", "easing": "{motion.easing.snappy}" },
+      "screenExit": { "type": "fade", "duration": "{motion.duration.fast}", "easing": "{motion.easing.standard}" },
+      "sheetOpen": { "type": "spring", "easing": "{motion.easing.snappy}" },
+      "playerExpand": { "type": "spring", "easing": "{motion.easing.bouncy}" }
+    },
+    "reduceMotion": "respect"
+  },
+  "effect": {
+    "glass": {
+      "default": {
+        "tint": "{color.echo.glassTint}",
+        "opacity": 0.5,
+        "blur": 28,
+        "vibrancy": 1.4,
+        "lensHeight": 18,
+        "lensAmount": 0.5,
+        "chromaticAberration": true,
+        "depth": true
+      }
+    },
+    "blur": { "playerBackground": 80 },
+    "gradient": {
+      "playerBackground": { "type": "linear", "angle": 180, "colors": ["{album.vibrantDark}", "#000000"] },
+      "artworkGlow": { "type": "radial", "colors": "{album.gradient}" }
+    }
+  }
+}

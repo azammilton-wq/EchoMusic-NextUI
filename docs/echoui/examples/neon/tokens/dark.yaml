@@ -1,0 +1,41 @@
+# Neon, dark mode. YAML is converted to tokens/dark.json by `echoui pack`.
+# Colors start with # so they must be quoted; unquoted, YAML reads them as comments.
+color:
+  generate:
+    seed: "{album.vibrant}"
+    style: vibrant
+    contrast: 0.5
+
+  primary: "#FF2D95"
+  onPrimary: "onColor({color.primary})"
+  primaryContainer: "darken({color.primary}, 0.6)"
+  onPrimaryContainer: "#FFD6EA"
+  secondary: "#00F0FF"
+  onSecondary: "#000000"
+  tertiary: "#C6FF00"
+  onTertiary: "#000000"
+
+  background: "#000000"
+  onBackground: "#FFFFFF"
+  surface: "#000000"
+  onSurface: "#FFFFFF"
+  surfaceVariant: "#0D0D12"
+  onSurfaceVariant: "#C9C9D6"
+  surfaceContainerLowest: "#000000"
+  surfaceContainerLow: "#07070A"
+  surfaceContainer: "#0C0C11"
+  surfaceContainerHigh: "#131319"
+  surfaceContainerHighest: "#1A1A22"
+  outline: "alpha({color.primary}, 0.7)"
+  outlineVariant: "alpha(#FFFFFF, 0.18)"
+
+  echo:
+    glow: "{album.vibrant}"
+    playerBackground: "mix({album.vibrantDark}, #000000, 0.75)"
+    seekActive: "{album.vibrantLight}"
+    seekInactive: "alpha(#FFFFFF, 0.18)"
+    lyricActive: "#FFFFFF"
+    lyricInactive: "alpha({album.vibrantLight}, 0.4)"
+    navBar: "alpha(#000000, 0.85)"
+    miniPlayer: "mix({album.dominant}, #000000, 0.85)"
+    glassTint: "alpha({album.vibrant}, 0.12)"

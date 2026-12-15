@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "dev.echomusic.neon",
+  "name": "Neon",
+  "version": "1.0.0",
+  "description": "High contrast neon on pure black. Accents follow the album art, shapes are squircles and the player moves on springs.",
+  "author": { "name": "EchoMusic" },
+  "license": "MIT",
+  "minAppVersion": "1.5.0",
+  "modes": ["dark"],
+  "defaultMode": "dark",
+  "preview": ["preview/player.png"]
+}
